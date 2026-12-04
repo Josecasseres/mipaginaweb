@@ -11,6 +11,9 @@ secrets*
 # Prospección de clientes (datos privados: NUNCA publicar en GitHub Pages)
 prospeccion/
 
+# Documentos privados del negocio (WhatsApp, precios, notas)
+privado/
+
 # Bases de datos y copias de respaldo locales
 *.sqlite
 *.sqlite3
