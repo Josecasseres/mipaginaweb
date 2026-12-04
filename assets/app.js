@@ -6,8 +6,9 @@ var WA_DISPLAY = "+57 322 665 1897";
 
 // Mensajes predefinidos. "planes" se calcula según el paquete elegido.
 var WA_MESSAGES = {
-  general: "Hola Jose, quiero información sobre tus páginas web.",
+  general: "Hola Jose, quiero información sobre páginas web y sistemas.",
   cotizar: "Hola Jose, quiero cotizar una página web para mi negocio.",
+  sistemas: "Hola Jose, necesito un sistema para mi negocio.",
   planes: function (plan) {
     return "Hola Jose, quiero el paquete " + planValido(plan) + " para mi página web.";
   }
@@ -134,7 +135,7 @@ if ("IntersectionObserver" in window) {
 
 // --- Scroll reveal: cada bloque aparece al entrar en pantalla ---
 // Debe coincidir con la lista de selectores del CSS (.js :where(...))
-var SELECTOR_REVEAL = ".section-head, .hero-text, .shot, .card, .buy, details, .note, .product > div";
+var SELECTOR_REVEAL = ".section-head, .hero-text, .shot, .card, .buy, details, .note, .product > div, .sistema-shot";
 var objetivos = Array.prototype.slice.call(document.querySelectorAll(SELECTOR_REVEAL));
 var menosMovimiento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

@@ -9,13 +9,13 @@
   <script src="assets/boot.js"></script>
   <!-- Mobile-first: sin esta etiqueta la página no se adapta al celular -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jose Casseres | Desarrollo Web en Cartagena — Páginas web para tu negocio</title>
-  <meta name="description" content="Creo páginas web claras, rápidas y adaptadas al celular para pequeños negocios en Cartagena. Pide tu cotización por WhatsApp.">
+  <title>Jose Casseres | Desarrollo Web en Cartagena — Páginas web y sistemas</title>
+  <meta name="description" content="Creo páginas web claras, rápidas y adaptadas al celular para pequeños negocios en Cartagena. También desarrollo sistemas a la medida. Pide tu cotización por WhatsApp.">
   <!-- SEO y vista previa al compartir en redes -->
   <link rel="canonical" href="https://josecasseres.github.io/mipaginaweb/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Jose Casseres | Desarrollo Web en Cartagena — Páginas web para tu negocio">
-  <meta property="og:description" content="Creo páginas web claras, rápidas y adaptadas al celular para pequeños negocios en Cartagena. Pide tu cotización por WhatsApp.">
+  <meta property="og:title" content="Jose Casseres | Desarrollo Web en Cartagena — Páginas web y sistemas">
+  <meta property="og:description" content="Páginas web para tu negocio y sistemas a la medida. Hecho por Jose Casseres en Cartagena.">
   <meta property="og:url" content="https://josecasseres.github.io/mipaginaweb/">
   <meta property="og:image" content="https://josecasseres.github.io/mipaginaweb/images/logo.png">
   <meta property="og:locale" content="es_CO">
@@ -197,6 +197,24 @@
     }
     .card p { color: var(--muted); }
 
+    /* ============ SISTEMAS Y APLICACIONES ============ */
+    .sistema-shots { display: grid; gap: 14px; }
+    .sistema-shot {
+      margin: 0; background: #fff; overflow: hidden;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: 0 12px 30px rgba(15,23,42,.08);
+    }
+    .sistema-shot img { width: 100%; height: auto; }
+    .sistema-shot figcaption {
+      padding: 10px 14px; border-top: 1px solid var(--line);
+      background: #fff; color: var(--muted); font-size: .82rem; font-weight: 600;
+    }
+    .sistema-info { display: grid; gap: 16px; margin-top: 26px; }
+    .sistema-info ul { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
+    .sistema-info li { padding-left: 26px; position: relative; color: var(--muted); }
+    .sistema-info li::before { content: "✓"; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
+    .sistema-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+
     /* ============ COMPRA ============ */
     .buy { background: radial-gradient(circle at top right, #1e3a8a, var(--ink) 60%); color: #fff; border-radius: 20px; padding: 32px 22px; }
     .buy .lead { color: #cbd5e1; }
@@ -255,7 +273,7 @@
     /* ============ SCROLL REVEAL: cada bloque aparece al llegar a él ============ */
     /* :where() no suma especificidad, así el estado visible siempre gana.
        Solo se oculta si hay JS (clase .js); sin JS todo se ve normal. */
-    .js :where(.section-head, .hero-text, .shot, .card, .buy, details, .note, .product > div) {
+    .js :where(.section-head, .hero-text, .shot, .card, .buy, details, .note, .product > div, .sistema-shot) {
       opacity: 0; transform: translateY(28px);
       transition: opacity .7s ease, transform .7s ease;
       transition-delay: var(--d, 0ms); /* escalonado: cada tarjeta entra un poco después */
@@ -263,13 +281,13 @@
     .js .is-visible { opacity: 1; transform: none; }
     .js .shot.is-visible:hover { transform: translateY(-6px); transition-delay: 0ms; transition-duration: .2s; }
     /* Si app.js falla, a los 4 s se muestra todo (ver boot.js) */
-    html.js.reveal-off :where(.section-head, .hero-text, .shot, .card, .buy, details, .note, .product > div) {
+    html.js.reveal-off :where(.section-head, .hero-text, .shot, .card, .buy, details, .note, .product > div, .sistema-shot) {
       opacity: 1; transform: none; transition: none;
     }
     /* Quien pidió menos movimiento en su celular/PC no ve animaciones */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .js :where(.section-head, .hero-text, .shot, .card, .buy, details, .note, .product > div) {
+      .js :where(.section-head, .hero-text, .shot, .card, .buy, details, .note, .product > div, .sistema-shot) {
         opacity: 1; transform: none; transition: none;
       }
       header, .nav, .logo img, .nav-links a::after { transition: none; }
@@ -287,6 +305,10 @@
       .pricing, .grid-3 { grid-template-columns: repeat(3, 1fr); }
       .buy { padding: 48px; }
       .pay { grid-template-columns: 1fr 1fr; }
+      /* Sistemas: la captura principal ocupa todo el ancho y las otras dos van al lado */
+      .sistema-shots { grid-template-columns: 1fr 1fr; }
+      .sistema-shot:first-child { grid-column: 1 / -1; }
+      .sistema-info { grid-template-columns: 1fr 1fr; }
       .foot { grid-template-columns: 1fr auto; align-items: center; }
     }
   </style>
@@ -300,6 +322,7 @@
       <a href="#inicio" class="logo"><img src="images/logo-simbolo.png" alt="Logo de Jose Casseres Desarrollo Web" width="40" height="38"><span class="logo-text">Jose Casseres <span>| Desarrollo Web</span></span></a>
       <nav class="nav-links" aria-label="Principal">
         <a href="#servicio">Servicio</a>
+        <a href="#sistemas">Sistemas</a>
         <a href="#precios">Precios</a>
         <a href="#faq">Preguntas</a>
         <a class="btn btn-wa" style="padding:10px 18px" href="https://wa.me/573226651897" data-wa="general" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -308,6 +331,7 @@
     </div>
     <div class="mobile-menu" id="mobileMenu">
       <a href="#servicio">Servicio</a>
+      <a href="#sistemas">Sistemas</a>
       <a href="#precios">Precios</a>
       <a href="#beneficios">Beneficios</a>
       <a href="#faq">Preguntas</a>
@@ -336,17 +360,17 @@
           <p class="lead">Así se puede ver tu negocio en internet. Abre cualquiera y recórrelo completo.</p>
         </div>
         <div class="gallery">
-          <a class="shot shot-ropa" href="demos/tienda-ropa.html" target="_blank" rel="noopener noreferrer" aria-label="Ver ejemplo completo de tienda de ropa">
+          <a class="shot shot-ropa" href="demos/tienda-ropa.html" target="_blank" rel="noopener noreferrer">
             <span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">moda-aurora.web</span></span>
             <span class="shot-body"><span class="shot-emoji">🛍️</span><span class="shot-title">Moda Aurora</span><span class="shot-chip">Nueva colección</span></span>
             <span class="shot-foot"><span>Tienda de ropa</span><span>Ver demo →</span></span>
           </a>
-          <a class="shot shot-rest" href="demos/restaurante.html" target="_blank" rel="noopener noreferrer" aria-label="Ver ejemplo completo de restaurante">
+          <a class="shot shot-rest" href="demos/restaurante.html" target="_blank" rel="noopener noreferrer">
             <span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">sabor-del-barrio.web</span></span>
             <span class="shot-body"><span class="shot-emoji">🍽️</span><span class="shot-title">Sabor del Barrio</span><span class="shot-chip">Menú del día</span></span>
             <span class="shot-foot"><span>Restaurante</span><span>Ver demo →</span></span>
           </a>
-          <a class="shot shot-barber" href="demos/barberia.html" target="_blank" rel="noopener noreferrer" aria-label="Ver ejemplo completo de barbería">
+          <a class="shot shot-barber" href="demos/barberia.html" target="_blank" rel="noopener noreferrer">
             <span class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">don-corte.web</span></span>
             <span class="shot-body"><span class="shot-emoji">💈</span><span class="shot-title">Don Corte</span><span class="shot-chip">Agenda tu cita</span></span>
             <span class="shot-foot"><span>Barbería</span><span>Ver demo →</span></span>
@@ -485,6 +509,61 @@
       </div>
     </section>
 
+    <!-- ============================== SISTEMAS / APLICACIONES ============================== -->
+    <section id="sistemas">
+      <div class="container">
+        <div class="section-head center">
+          <span class="badge-soft">💻 También hago sistemas</span>
+          <h2>¿Tu negocio necesita manejar datos?</h2>
+          <p class="lead">Una página web muestra tu negocio. Un sistema lo hace funcionar: registra las ventas, los préstamos o el inventario y te dice qué está pasando, sin cuadernos ni hojas de Excel regadas.</p>
+        </div>
+
+        <!-- Capturas tomadas del programa real (Biblioteca SIT) -->
+        <div class="sistema-shots">
+          <figure class="sistema-shot">
+            <img src="images/sistema/libros.png" width="1166" height="693" loading="lazy" decoding="async"
+                 alt="Pantalla de libros de Biblioteca SIT: tabla con ISBN, título, categoría, copias disponibles y autor, con el formulario para agregar o editar un libro.">
+            <figcaption>Libros: catálogo, búsqueda y control de las copias disponibles.</figcaption>
+          </figure>
+          <figure class="sistema-shot">
+            <img src="images/sistema/prestamos.png" width="1166" height="693" loading="lazy" decoding="async"
+                 alt="Pantalla de préstamos de Biblioteca SIT: lista de libros prestados con el nombre del estudiante, la fecha de vencimiento y si está al día o vencido.">
+            <figcaption>Préstamos: quién tiene cada libro y cuándo debe devolverlo.</figcaption>
+          </figure>
+          <figure class="sistema-shot">
+            <img src="images/sistema/devoluciones.png" width="1166" height="693" loading="lazy" decoding="async"
+                 alt="Pantalla de devoluciones de Biblioteca SIT: historial con la fecha de devolución, los días de retraso y la multa calculada.">
+            <figcaption>Devoluciones: días de retraso y multa calculada sola.</figcaption>
+          </figure>
+        </div>
+
+        <div class="sistema-info">
+          <div class="card">
+            <h3>Qué puedo construir</h3>
+            <ul>
+              <li>Control de inventario y productos</li>
+              <li>Ventas, caja y recibos</li>
+              <li>Préstamos, alquileres o reservas</li>
+              <li>Registro de clientes con su historial</li>
+              <li>Reportes para imprimir o pasar a Excel</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Cómo se trabaja</h3>
+            <p>Primero hablamos de lo que necesitas y para qué. Te doy un <strong>precio fijo y un plazo</strong> antes de empezar, y lo vas probando por partes mientras lo hago. Al final te lo entrego instalado y te enseño a usarlo.</p>
+            <p style="margin-top:10px">Un sistema cuesta más que una página web porque lleva más trabajo, pero el precio se acuerda antes de empezar.</p>
+          </div>
+        </div>
+
+        <p class="note center">Las capturas son de <strong>Biblioteca SIT</strong>, un proyecto de desarrollo propio hecho en Java. No es un cliente.</p>
+
+        <div class="sistema-cta">
+          <a class="btn btn-wa" href="https://wa.me/573226651897?text=Hola%20Jose%2C%20necesito%20un%20sistema%20para%20mi%20negocio." data-wa="sistemas" target="_blank" rel="noopener noreferrer">Contar mi idea por WhatsApp</a>
+          <a class="btn btn-ghost" href="#precios">Ver precios de páginas web</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================== TESTIMONIOS ==============================
          Ocultos hasta tener testimonios reales. Para activarlos:
          1) Reemplaza las 3 tarjetas por los testimonios verdaderos.
@@ -544,7 +623,7 @@
       <div class="foot">
         <div>
           <strong style="color:#fff">Jose Casseres | Desarrollo Web</strong><br>
-          Páginas web para pequeños negocios.
+          Páginas web y sistemas para pequeños negocios.
         </div>
         <div>
           <a href="https://wa.me/573226651897" data-wa="general" target="_blank" rel="noopener noreferrer">WhatsApp: <span id="waText">+57 322 665 1897</span></a><br>
@@ -556,7 +635,7 @@
     </div>
   </footer>
 
-  <a class="float-wa" href="https://wa.me/573226651897?text=Hola%20Jose%2C%20quiero%20informaci%C3%B3n%20sobre%20tus%20p%C3%A1ginas%20web." data-wa="general" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">💬 WhatsApp</a>
+  <a class="float-wa" href="https://wa.me/573226651897?text=Hola%20Jose%2C%20quiero%20informaci%C3%B3n%20sobre%20p%C3%A1ginas%20web%20y%20sistemas." data-wa="general" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">💬 WhatsApp</a>
 
   <script src="assets/app.js" defer></script>
 </body>

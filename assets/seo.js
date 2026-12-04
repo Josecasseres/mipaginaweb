@@ -5,7 +5,7 @@ var datosNegocio = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "Jose Casseres | Desarrollo Web",
-  "description": "Páginas web claras, rápidas y adaptadas al celular para pequeños negocios.",
+  "description": "Páginas web y sistemas a la medida para pequeños negocios.",
   "url": "https://josecasseres.github.io/mipaginaweb/",
   "telephone": "+573226651897",
   "areaServed": [
